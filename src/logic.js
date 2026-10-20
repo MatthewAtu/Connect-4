@@ -1,7 +1,3 @@
-/* 
-the Ai is X
-Human player is O
-*/
 const lines = [
     // Horizontal
     [0, 1, 2, 3],
@@ -92,12 +88,23 @@ const lines = [
     [20, 26, 32, 38],
     ];
 
+let Winner = '';
+let Ocalculationtimes = [];
+let Xcalculationtimes = [];
+let Xalgorithm = '';
+let Oalgorithm = '';
+let XDepth = '';
+let ODepth = '';
+
+
 //if at any point there are three matching symbols on the board
 //in any of the listed orders the game is won for that symbol
 function calculateWinner(squares) {  
   for (let i = 0; i < lines.length; i++) {
     const [a, b, c, d] = lines[i];
     if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c] && squares[a] === squares[d]) {// if a = b and a = c then b = c
+        //save square for csv write
+        Winner = squares[a];
         return squares[a];
     }
   }
@@ -223,16 +230,21 @@ const chooseMove = (GameState, player, depth, usePruning) => {
     };
 };
 
-
 const bestMove = (GameState, depth, usePruning) => {
+    XDepth = depth;
+    Xalgorithm = usePruning;
     const result = chooseMove(GameState, 'X', depth, usePruning);
     console.log(`X | ${usePruning ? 'Alpha-Beta' : 'Minimax'} | depth ${depth} | ${result.boardsExamined} boards | ${result.timeMs.toFixed(1)} ms`);
+    Xcalculationtimes = [...Xcalculationtimes, Number(result.timeMs.toFixed(1))];
     document.getElementsByClassName('square')[result.move].click();
 };
 
 const bestMoveO = (GameState, depth, usePruning) => {
+    ODepth = depth;
+    Oalgorithm = usePruning;
     const result = chooseMove(GameState, 'O', depth, usePruning);
     console.log(`O | ${usePruning ? 'Alpha-Beta' : 'Minimax'} | depth ${depth} | ${result.boardsExamined} boards | ${result.timeMs.toFixed(1)} ms`);
+    Ocalculationtimes = [...Ocalculationtimes, Number(result.timeMs.toFixed(1))];
     document.getElementsByClassName('square')[result.move].click();
 };
 
@@ -391,5 +403,42 @@ const minimaxNoPruning = (GameState, depth, isMaximizing) => {
     }
 };
 
+const CalculateAverage = (arr = []) => {
+    let sum = 0;
+    for(let i = 0; i < arr.length; i++){
+        sum += arr[i];
+    }
+    let Average = sum/arr.length;
+    arr.length = 0;
+    return Average;
+};
 
-export { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare };
+const WriteDataToCSV = async () => {
+    let AverageXTime = CalculateAverage(Xcalculationtimes);
+    let AverageOTime = CalculateAverage(Ocalculationtimes);
+
+    const response = await fetch(
+        "http://localhost:5000/save-result",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                Winner, 
+                AverageXTime, 
+                AverageOTime, 
+                Xalgorithm, 
+                Oalgorithm, 
+                XDepth, 
+                ODepth
+            })
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to save game result");
+    }
+};
+
+export { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare, WriteDataToCSV };

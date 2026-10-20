@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare } from "./logic";
+import { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare, WriteDataToCSV } from "./logic";
 
 function Square({ value, onSquareClick }) {
   return (
@@ -165,7 +165,11 @@ export default function Game() {
   const xIsNext = currentMove % 2 === 0;
   const currentSquares = history[currentMove];
 
-  const gameOver = calculateWinner(currentSquares) || !currentSquares.includes(null);
+  const gameOver = calculateWinner(currentSquares) || !currentSquares.includes(null);//its game over there is a winner for the current squares or there is no null squares
+
+  if (gameOver){
+    WriteDataToCSV();
+  }
 
   // clear the board; keepRunning = true starts the next game right away
   function newGame(keepRunning) {

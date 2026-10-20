@@ -1,0 +1,11 @@
+Winner,AverageXTime,AverageOTime,Xalgorithm,Oalgorithm,XDepth,ODepth
+O,1.8705882352941177,1.9117647058823533,true,true,4,4
+O,1.8705882352941177,1.9117647058823533,true,true,4,4
+O,1.6735294117647062,1.6764705882352946,true,true,4,4
+O,1.6735294117647062,1.6764705882352946,true,true,4,4
+O,,,,,,
+O,,,,,,
+X,400.9,1,true,false,8,3
+X,,,true,false,8,3
+X,18.622222222222224,4.323529411764706,false,true,5,5
+X,,,false,true,5,5
