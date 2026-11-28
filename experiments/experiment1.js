@@ -5,13 +5,13 @@ import { chooseMove } from '../src/logic.js';
 
 const DEPTH = 4;
 
-// 1. Load the saved test positions
+// Load the saved test positions
 const positions = JSON.parse(readFileSync('experiments/positions.json', 'utf8'));
 
-// 2. The first line of the CSV: the column names
+// The first line of the CSV: the column names
 const csvLines = ['Id,Stage,MM column,AB column,Same move,MM boards,AB boards,AB branches pruned,% saved,MM time (ms),AB time (ms)'];
 
-// 3. Test each position with both algorithms
+// Test each position with both algorithms
 for (const position of positions) {
   const board = position.board.flat();   // one flat list of 42 cells
 
@@ -23,10 +23,10 @@ for (const position of positions) {
   const sameMove = mmColumn === abColumn;
   const percentSaved = 100 * (1 - ab.boardsExamined / mm.boardsExamined);
 
-  // 4. Show the result in the terminal
+  // Show the result in the terminal
   console.log(`Position ${position.id}: MM ${mm.boardsExamined} boards, AB ${ab.boardsExamined} boards, same move: ${sameMove}`);
 
-  // 5. Add one row to the CSV
+  // Add one row to the CSV
   csvLines.push([
     position.id,
     position.stage,
@@ -42,6 +42,6 @@ for (const position of positions) {
   ].join(','));
 }
 
-// 6. Save the CSV file
+//Save the CSV file
 writeFileSync('experiments/experiment1_results.csv', csvLines.join('\n'));
 console.log('Saved results to experiments/experiment1_results.csv');

@@ -207,6 +207,7 @@ const chooseMove = (GameState, player, depth, usePruning) => {
     let move = null;
     let alpha = -Infinity; // best score X is guaranteed so far (shared across the 7 columns)
     let beta = Infinity;   // best score O is guaranteed so far
+    const columnScores = [];   // the score of each column the AI tried
 
     nodesExamined = 0;
     branchesPruned = 0;
@@ -218,6 +219,7 @@ const chooseMove = (GameState, player, depth, usePruning) => {
             GameState[columnIndex] = player;
             const score = search(GameState, depth - 1, !isX, usePruning, alpha, beta);
             GameState[columnIndex] = null;
+            columnScores[index] = score;
             if ((isX && score > bestScore) || (!isX && score < bestScore)) {
                 bestScore = score;
                 move = columnIndex;
@@ -234,7 +236,8 @@ const chooseMove = (GameState, player, depth, usePruning) => {
         move,                              // cell 0–41
         boardsExamined: nodesExamined,
         timeMs: performance.now() - start,
-        branchesPruned
+        branchesPruned,
+        columnScores                       // the score of each column the AI tried
     };
 };
 
@@ -451,4 +454,4 @@ const WriteDataToCSV = async () => {
     }
 };
 
-export { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare, chooseMove, WriteDataToCSV};
+export { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare, chooseMove, WriteDataToCSV, evaluateBoard };
