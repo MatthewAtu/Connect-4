@@ -36,10 +36,13 @@ const contains = (Array, value) => {
   return false;
 };
 
-function Board({ xIsNext, squares, onPlay, xDepth, oDepth, xPruning, oPruning, xHeuristic,oHeuristic, isRunning }) {
+function Board({ xIsNext, squares, onPlay, xDepth, oDepth, xPruning, oPruning, xHeuristic,oHeuristic,xPlayer, oPlayer, isRunning }) {
   const nextSquares = squares.slice();
+  const aiMoving = useRef(false); // true only while the AI is clicking its square
+  const currentIsAI = xIsNext ? xPlayer === "ai" : oPlayer === "ai";
   const hasMoved = useRef(false);
   function handleClick(i) {
+    if (currentIsAI && !aiMoving.current) return;
     //get the index of the clicked square and place the corresponting shape there
     const column = i % 7;
     if (calculateWinner(squares)) {
@@ -61,19 +64,22 @@ function Board({ xIsNext, squares, onPlay, xDepth, oDepth, xPruning, oPruning, x
   useEffect(() => {
     // stop when the game is over
     if (!isRunning) return; // wait for Start
+    if (!currentIsAI) return; 
     if (calculateWinner(squares) || !squares.includes(null)) return;
 
-    const timer = setTimeout(() => {
-      const board = squares.slice();
-      if (xIsNext) {
-        bestMove(board, xDepth, xPruning, xHeuristic);
-      } else {
-        bestMoveO(board, oDepth, oPruning, oHeuristic);
-      }
-    }, 300);
+      const timer = setTimeout(() => {
+        const board = squares.slice();
+        aiMoving.current = true;    // let the AI's click through handleClick
+        if (xIsNext) {
+          bestMove(board, xDepth, xPruning, xHeuristic);
+        } else {
+          bestMoveO(board, oDepth, oPruning, oHeuristic);
+        }
+        aiMoving.current = false;   // block clicks again
+      }, 300);
 
     return () => clearTimeout(timer);
-  }, [squares, xIsNext, xDepth, oDepth, xPruning, oPruning, xHeuristic, oHeuristic, isRunning]);
+  }, [squares, xIsNext, xDepth, oDepth, xPruning, oPruning, xHeuristic, oHeuristic, isRunning, currentIsAI]);
 
   const rowStyle = {
     display: "flex",
@@ -162,6 +168,8 @@ export default function Game() {
   const [oPruning, setOPruning] = useState(true);
   const [xHeuristic, setXHeuristic] = useState("basic"); // "basic" or "enhanced"
   const [oHeuristic, setOHeuristic] = useState("basic");
+  const [xPlayer, setXPlayer] = useState("ai"); // "ai" or "human"
+  const [oPlayer, setOPlayer] = useState("ai");
   //if the number is even it is X's Turn
   // if this is true then it is the AI's Turn to
   const xIsNext = currentMove % 2 === 0;
@@ -169,9 +177,11 @@ export default function Game() {
 
   const gameOver = calculateWinner(currentSquares) || !currentSquares.includes(null);//its game over there is a winner for the current squares or there is no null squares
 
-  if (gameOver){
-    WriteDataToCSV();
-  }
+ useEffect(() => {
+    if (gameOver && xPlayer === "ai" && oPlayer === "ai") {
+      WriteDataToCSV();
+    }
+}, [gameOver]);
 
   // clear the board; keepRunning = true starts the next game right away
   function newGame(keepRunning) {
@@ -200,10 +210,27 @@ export default function Game() {
           isRunning={isRunning}
           xHeuristic={xHeuristic}
           oHeuristic={oHeuristic}
+          xPlayer={xPlayer}
+          oPlayer={oPlayer}
         />{" "}
       </div>
       <div className="game-info">
-        <div>AI vs. AI</div>
+        <div>
+          <label>
+            X player:{" "}
+            <select value={xPlayer} onChange={(e) => setXPlayer(e.target.value)}>
+              <option value="ai">AI</option>
+              <option value="human">Human</option>
+            </select>
+          </label>
+          <label>
+            {" "}O player:{" "}
+            <select value={oPlayer} onChange={(e) => setOPlayer(e.target.value)}>
+              <option value="ai">AI</option>
+              <option value="human">Human</option>
+            </select>
+          </label>
+        </div>
         <div>
           <button onClick={() => setIsRunning(true)} disabled={isRunning || gameOver}>
             Start
