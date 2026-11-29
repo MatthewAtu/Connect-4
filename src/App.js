@@ -36,7 +36,7 @@ const contains = (Array, value) => {
   return false;
 };
 
-function Board({ xIsNext, squares, onPlay, xDepth, oDepth, xPruning, oPruning, isRunning }) {
+function Board({ xIsNext, squares, onPlay, xDepth, oDepth, xPruning, oPruning, xHeuristic,oHeuristic, isRunning }) {
   const nextSquares = squares.slice();
   const hasMoved = useRef(false);
   function handleClick(i) {
@@ -66,14 +66,14 @@ function Board({ xIsNext, squares, onPlay, xDepth, oDepth, xPruning, oPruning, i
     const timer = setTimeout(() => {
       const board = squares.slice();
       if (xIsNext) {
-        bestMove(board, xDepth, xPruning);
+        bestMove(board, xDepth, xPruning, xHeuristic);
       } else {
-        bestMoveO(board, oDepth, oPruning);
+        bestMoveO(board, oDepth, oPruning, oHeuristic);
       }
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [squares, xIsNext, xDepth, oDepth, xPruning, oPruning, isRunning]);
+  }, [squares, xIsNext, xDepth, oDepth, xPruning, oPruning, xHeuristic, oHeuristic, isRunning]);
 
   const rowStyle = {
     display: "flex",
@@ -160,6 +160,8 @@ export default function Game() {
   const [isRunning, setIsRunning] = useState(false);
   const [xPruning, setXPruning] = useState(true); // true = Alpha-Beta, false = plain Minimax
   const [oPruning, setOPruning] = useState(true);
+  const [xHeuristic, setXHeuristic] = useState("basic"); // "basic" or "enhanced"
+  const [oHeuristic, setOHeuristic] = useState("basic");
   //if the number is even it is X's Turn
   // if this is true then it is the AI's Turn to
   const xIsNext = currentMove % 2 === 0;
@@ -196,6 +198,8 @@ export default function Game() {
           xPruning={xPruning}
           oPruning={oPruning}
           isRunning={isRunning}
+          xHeuristic={xHeuristic}
+          oHeuristic={oHeuristic}
         />{" "}
       </div>
       <div className="game-info">
@@ -241,6 +245,22 @@ export default function Game() {
             <select value={oPruning ? "ab" : "mm"} onChange={(e) => setOPruning(e.target.value === "ab")}>
               <option value="ab">Alpha-Beta</option>
               <option value="mm">Minimax (no pruning)</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <label>
+            X heuristic:{" "}
+            <select value={xHeuristic} onChange={(e) => setXHeuristic(e.target.value)}>
+              <option value="basic">Basic</option>
+              <option value="enhanced">Enhanced</option>
+            </select>
+          </label>
+          <label>
+            {" "}O heuristic:{" "}
+            <select value={oHeuristic} onChange={(e) => setOHeuristic(e.target.value)}>
+              <option value="basic">Basic</option>
+              <option value="enhanced">Enhanced</option>
             </select>
           </label>
         </div>        
