@@ -96,7 +96,6 @@ let Oalgorithm = '';
 let XDepth = '';
 let ODepth = '';
 
-
 //if at any point there are three matching symbols on the board
 //in any of the listed orders the game is won for that symbol
 function calculateWinner(squares) {  
@@ -413,19 +412,33 @@ const minimaxNoPruning = (GameState, depth, isMaximizing) => {
     }
 };
 
+const CalculateTotal = (Xcalculationtimes = [], Ocalculationtimes = []) => {
+    let total = 0;
+    for(let i = 0; i < Xcalculationtimes.length; i++){
+        total += Xcalculationtimes[i];
+    }
+
+    for(let i = 0; i < Ocalculationtimes.length; i++){
+        total += Ocalculationtimes[i];
+    }
+    
+    return total;
+}
+
 const CalculateAverage = (arr = []) => {
     let sum = 0;
     for(let i = 0; i < arr.length; i++){
         sum += arr[i];
     }
     let Average = sum/arr.length;
-    arr.length = 0;
     return Average;
 };
 
 const WriteDataToCSV = async () => {
+    //time is in ms
     let AverageXTime = CalculateAverage(Xcalculationtimes);
     let AverageOTime = CalculateAverage(Ocalculationtimes);
+    let TotalGameLength = CalculateTotal(Xcalculationtimes, Ocalculationtimes);
 
     const response = await fetch(
         "http://localhost:5000/save-result",
@@ -441,7 +454,8 @@ const WriteDataToCSV = async () => {
                 Xalgorithm, 
                 Oalgorithm, 
                 XDepth, 
-                ODepth
+                ODepth,
+                TotalGameLength
             })
         }
     );
@@ -449,6 +463,9 @@ const WriteDataToCSV = async () => {
     if (!response.ok) {
         throw new Error("Failed to save game result");
     }
+
+    Xcalculationtimes.length = 0;
+    Ocalculationtimes.length = 0;
 };
 
 export { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare, chooseMove, WriteDataToCSV};

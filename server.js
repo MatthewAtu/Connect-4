@@ -11,9 +11,9 @@ app.use(express.json());
 
 // Receive a result from React and append it to the CSV
 app.post("/save-result", (req, res) => {
-    const { Winner, AverageXTime, AverageOTime, Xalgorithm, Oalgorithm, XDepth, ODepth } = req.body;
+    const { Winner, AverageXTime, AverageOTime, Xalgorithm, Oalgorithm, XDepth, ODepth, TotalGameLength } = req.body;
 
-    const csvWriter = createCsvWriter({
+    const csvWriter = createCsvWriter({//add total game time also
     path: 'data/results.csv',
     header: [
         {id: 'Winner', title: 'Winner'},
@@ -22,13 +22,14 @@ app.post("/save-result", (req, res) => {
         {id: 'Xalgorithm', title: 'Xalgorithm'},
         {id: 'Oalgorithm', title: 'Oalgorithm'},
         {id: 'XDepth', title: 'XDepth'},
-        {id: 'ODepth', title: 'ODepth'}
+        {id: 'ODepth', title: 'ODepth'},
+        { id: 'TotalGameLength', title: 'TotalGameLength' }
         ],
     append: true  
     });
     
     const record = [
-        { Winner: Winner,  AverageXTime: AverageXTime, AverageOTime: AverageOTime, Xalgorithm: Xalgorithm, Oalgorithm: Oalgorithm, XDepth: XDepth, ODepth: ODepth }
+        { Winner: Winner,  AverageXTime: AverageXTime, AverageOTime: AverageOTime, Xalgorithm: Xalgorithm, Oalgorithm: Oalgorithm, XDepth: XDepth, ODepth: ODepth, TotalGameLength: TotalGameLength }
     ];
     
     csvWriter.writeRecords(record) // returns a promise
