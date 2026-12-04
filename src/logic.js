@@ -1,7 +1,3 @@
-/* 
-the Ai is X
-Human player is O
-*/
 const lines = [
     // Horizontal
     [0, 1, 2, 3],
@@ -92,12 +88,23 @@ const lines = [
     [20, 26, 32, 38],
     ];
 
+let Winner = '';
+let Ocalculationtimes = [];
+let Xcalculationtimes = [];
+let Xalgorithm = '';
+let Oalgorithm = '';
+let XDepth = '';
+let ODepth = '';
+
+
 //if at any point there are three matching symbols on the board
 //in any of the listed orders the game is won for that symbol
 function calculateWinner(squares) {  
   for (let i = 0; i < lines.length; i++) {
     const [a, b, c, d] = lines[i];
     if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c] && squares[a] === squares[d]) {// if a = b and a = c then b = c
+        //save square for csv write
+        Winner = squares[a];
         return squares[a];
     }
   }
@@ -105,10 +112,14 @@ function calculateWinner(squares) {
 }
 
 const scores = {
-    X: 1000,
-    O: -1000,
+    X: 100000,
+    O: -100000,
     tie: 0
 }
+
+let nodesExamined = 0;   // boards looked at during the current move
+let branchesPruned = 0;  // times Alpha-Beta cut off a branch during the current move
+let currentHeuristic = null;  // which heuristic the search uses; chooseMove sets it each move
 
 const min = (val1, val2) => {
     if (val1 < val2) {
@@ -126,6 +137,7 @@ const max = (val1, val2) => {
     }
 }
 
+// heurstic evaluation function to assess the board state and return a score
 const evaluateBoard = (gameState) => { //how close are we to any winning positions
     let score = 0;
     for (const line of lines){
@@ -137,9 +149,10 @@ const evaluateBoard = (gameState) => { //how close are we to any winning positio
             if (gameState[index] === 'X'){
                 xCount++;
             } 
-            if (gameState[index] === 'O'){
+            else if (gameState[index] === 'O'){
                 oCount++;
-            } else {
+            } 
+            else {
                 emptyCount++;
             }
         }
@@ -170,6 +183,68 @@ const evaluateBoard = (gameState) => { //how close are we to any winning positio
     return score;
 }
 
+// Center control: pieces in the middle columns are part of more possible four-in-a-rows
+const CenterControlHeuristic = (gameState) => {
+    const columnValues = [1, 2, 3, 4, 3, 2, 1];
+    let score = 0;
+    for (let row = 0; row < 6; row++) {
+        for (let column = 0; column < 7; column++) {
+            const index = row * 7 + column;
+            if (gameState[index] === 'X') {
+                score += columnValues[column];
+            } else if (gameState[index] === 'O') {
+                score -= columnValues[column];
+            }
+        }
+    }
+    return score;
+};
+
+// Rewards playable squares that would extend several winning lines at once
+const DoubleThreatSetupHeuristic = (gameState) => {
+    let score = 0;
+    for (let column = 0; column < 7; column++) {
+        const index = getLowestEmptySquare(gameState, column);
+        if (index === -1) {
+            continue;
+        }
+        let xOpportunities = 0;
+        let oOpportunities = 0;
+        for (const line of lines) {
+            if (!line.includes(index)) {
+                continue;
+            }
+            let xCount = 0;
+            let oCount = 0;
+            for (const position of line) {
+                if (gameState[position] === 'X') {
+                    xCount++;
+                } else if (gameState[position] === 'O') {
+                    oCount++;
+                }
+            }
+            if (oCount === 0 && xCount >= 1) {
+                xOpportunities++;
+            }
+            if (xCount === 0 && oCount >= 1) {
+                oOpportunities++;
+            }
+        }
+        if (xOpportunities >= 2) {
+            score += xOpportunities * 15;
+        }
+        if (oOpportunities >= 2) {
+            score -= oOpportunities * 15;
+        }
+    }
+    return score;
+};
+
+// Enhanced = Basic line counting + center control + multi-line setups
+const evaluateBoardEnhanced = (gameState) => {
+    return evaluateBoard(gameState) + CenterControlHeuristic(gameState) + DoubleThreatSetupHeuristic(gameState);
+};
+
 const getLowestEmptySquare = (squares, column) => {
     for (let index = 5; index >= 0; index--) {
         const columnIndex = index * 7 + column;
@@ -180,31 +255,132 @@ const getLowestEmptySquare = (squares, column) => {
     return -1;
 }
 
-//makes the best move on the board
-const bestMove = (GameState) => {
-    const buttons = document.getElementsByClassName('square');
-    let bestScore = -Infinity;
-    let move;
-    let alpha = -Infinity; // worst possible score for max player
-    let beta = Infinity; // worst possible score for min player
+// Runs whichever search is selected: Alpha-Beta (usePruning = true) or plain Minimax (false)
+const search = (GameState, depth, isMaximizing, usePruning, alpha, beta) => {
+    if (usePruning) {
+        return minimax(GameState, depth, alpha, beta, isMaximizing);
+    }
+    return minimaxNoPruning(GameState, depth, isMaximizing);
+}
+
+
+const chooseMove = (GameState, player, depth, usePruning, heuristic ='basic') => {
+    currentHeuristic = heuristic === 'enhanced' ? evaluateBoardEnhanced : evaluateBoard;
+    const isX = player === 'X';
+    let bestScore = isX ? -Infinity : Infinity;
+    let move = null;
+    let alpha = -Infinity; // best score X is guaranteed so far (shared across the 7 columns)
+    let beta = Infinity;   // best score O is guaranteed so far
+    const columnScores = [];   // the score of each column the AI tried
+
+    nodesExamined = 0;
+    branchesPruned = 0;
+    const start = performance.now();
+
     for (let index = 0; index < 7; index++) {
         const columnIndex = getLowestEmptySquare(GameState, index);
-        if (columnIndex !== -1){
-            GameState[columnIndex] = 'X'; 
-            let score = minimax(GameState, 8, alpha, beta, false);
-            GameState[columnIndex] = null; 
-            if (score > bestScore){
+        if (columnIndex !== -1) {
+            GameState[columnIndex] = player;
+            const score = search(GameState, depth - 1, !isX, usePruning, alpha, beta);
+            GameState[columnIndex] = null;
+            columnScores[index] = score;
+            if ((isX && score > bestScore) || (!isX && score < bestScore)) {
                 bestScore = score;
                 move = columnIndex;
             }
+            if (isX) {
+                alpha = max(alpha, score);
+            } else {
+                beta = min(beta, score);
+            }
         }
     }
-    buttons[move].click();
-    GameState[move] = 'X'; 
-}
+
+    return {
+        move,                              // cell 0–41
+        boardsExamined: nodesExamined,
+        timeMs: performance.now() - start,
+        branchesPruned,
+        columnScores                       // the score of each column the AI tried
+    };
+};
+
+const bestMove = (GameState, depth, usePruning, heuristic = 'basic') => {
+    XDepth = depth;
+    Xalgorithm = usePruning;
+    const result = chooseMove(GameState, 'X', depth, usePruning, heuristic);
+    console.log(`X | ${usePruning ? 'Alpha-Beta' : 'Minimax'} | ${heuristic} | depth ${depth} | ${result.boardsExamined} boards | ${result.timeMs.toFixed(1)} ms`);
+    Xcalculationtimes = [...Xcalculationtimes, Number(result.timeMs.toFixed(1))];
+    document.getElementsByClassName('square')[result.move].click();
+};
+
+const bestMoveO = (GameState, depth, usePruning, heuristic = 'basic') => {
+    ODepth = depth;
+    Oalgorithm = usePruning;
+    const result = chooseMove(GameState, 'O', depth, usePruning, heuristic);
+    console.log(`O | ${usePruning ? 'Alpha-Beta' : 'Minimax'} | ${heuristic} | depth ${depth} | ${result.boardsExamined} boards | ${result.timeMs.toFixed(1)} ms`);
+    Ocalculationtimes = [...Ocalculationtimes, Number(result.timeMs.toFixed(1))];
+    document.getElementsByClassName('square')[result.move].click();
+};
+
+// //makes the best move on the board
+// const bestMove = (GameState, depth, usePruning) => {
+//     const buttons = document.getElementsByClassName('square');
+//     let bestScore = -Infinity;
+//     let move;
+//     let alpha = -Infinity; // worst possible score for max player
+//     let beta = Infinity; // worst possible score for min player
+//     //reset the nodes examined counter for this move
+//     nodesExamined = 0;
+//     const start = performance.now();
+//     for (let index = 0; index < 7; index++) {
+//         const columnIndex = getLowestEmptySquare(GameState, index);
+//         if (columnIndex !== -1){
+//             GameState[columnIndex] = 'X'; 
+//             let score = search(GameState, depth, false, usePruning);
+//             GameState[columnIndex] = null; 
+//             if (score > bestScore){
+//                 bestScore = score;
+//                 move = columnIndex;
+//             }
+//         }
+//     }
+//     // log the results of the search
+//     const ms = performance.now() - start;
+//     console.log(`X | ${usePruning ? 'Alpha-Beta' : 'Minimax'} | depth ${depth} | column ${move % 7} | ${nodesExamined} boards | ${ms.toFixed(1)} ms`);
+//     buttons[move].click();
+//     // make the best move on the board
+//     GameState[move] = 'X'; 
+// }
+
+// const bestMoveO = (GameState, depth, usePruning) => {
+//   const buttons = document.getElementsByClassName('square');
+//   let bestScore = Infinity;                       // 1. start HIGH (O wants low scores)
+//   let move;
+
+//   nodesExamined = 0;   // reset the nodes examined counter for this move
+//   const start = performance.now();
+//   for (let index = 0; index < 7; index++) {
+//     const columnIndex = getLowestEmptySquare(GameState, index);
+//     if (columnIndex !== -1) {
+//       GameState[columnIndex] = 'O';               // 2. try the move as O
+//       let score = search(GameState, depth, true, usePruning);  // 3. X replies next → maximizing
+//       GameState[columnIndex] = null;
+//       if (score < bestScore) {                    // 4. keep the LOWEST score
+//         bestScore = score;
+//         move = columnIndex;
+//       }
+//     }
+//   }
+//   const ms = performance.now() - start;
+//   console.log(`O | ${usePruning ? 'Alpha-Beta' : 'Minimax'} | depth ${depth} | column ${move % 7} | ${nodesExamined} boards | ${ms.toFixed(1)} ms`);
+//   buttons[move].click();
+// }
 
 //returns the score of the best path
 const minimax = (GameState, depth, alpha, beta, isMaximizing) => { //try to re-write this with your new knowledge + add depth(Score + depth)
+    nodesExamined++;
+    // Base case: check for a winner or tie
     let result = calculateWinner(GameState);
     if (result === 'X') {
         return scores.X + depth;
@@ -219,9 +395,10 @@ const minimax = (GameState, depth, alpha, beta, isMaximizing) => { //try to re-w
     }
 
     if (depth === 0) {
-        return evaluateBoard(GameState);
+        return currentHeuristic(GameState);
     }
     
+    // Recursive case: maximize or minimize the score
     if (isMaximizing){
         let bestScore = -Infinity;
         for (let index = 0; index < 7; index++) {
@@ -233,6 +410,7 @@ const minimax = (GameState, depth, alpha, beta, isMaximizing) => { //try to re-w
                 bestScore = max(score, bestScore);
                 alpha = max(alpha, score);
                 if (beta <= alpha){ //check to see if min has better available move
+                    branchesPruned++;
                     break;
                 }
             }
@@ -249,6 +427,7 @@ const minimax = (GameState, depth, alpha, beta, isMaximizing) => { //try to re-w
                 bestScore = min(score, bestScore);
                 beta = min(beta, score);
                 if (beta <= alpha) { // if beta is greater than or equal to 
+                    branchesPruned++;
                     break;
                 }
             }
@@ -257,5 +436,86 @@ const minimax = (GameState, depth, alpha, beta, isMaximizing) => { //try to re-w
     }
 }
 
+// Plain Minimax: same as minimax, but searches every branch (no alpha-beta)
+const minimaxNoPruning = (GameState, depth, isMaximizing) => {
+    nodesExamined++;
+    let result = calculateWinner(GameState);
+    if (result === 'X') {
+        return scores.X + depth;
+    }
+    if (result === 'O') {
+        return scores.O - depth;
+    }
+    if (!GameState.includes(null)) {
+        return scores.tie;
+    }
+    if (depth === 0) {
+        return currentHeuristic(GameState);
+    }
 
-export { bestMove, calculateWinner, getLowestEmptySquare };
+    if (isMaximizing) {
+        let bestScore = -Infinity;
+        for (let index = 0; index < 7; index++) {
+            const columnIndex = getLowestEmptySquare(GameState, index);
+            if (columnIndex !== -1) {
+                GameState[columnIndex] = 'X';
+                let score = minimaxNoPruning(GameState, depth - 1, false);
+                GameState[columnIndex] = null;
+                bestScore = max(score, bestScore);
+            }
+        }
+        return bestScore;
+    } else {
+        let bestScore = Infinity;
+        for (let index = 0; index < 7; index++) {
+            const columnIndex = getLowestEmptySquare(GameState, index);
+            if (columnIndex !== -1) {
+                GameState[columnIndex] = 'O';
+                let score = minimaxNoPruning(GameState, depth - 1, true);
+                GameState[columnIndex] = null;
+                bestScore = min(score, bestScore);
+            }
+        }
+        return bestScore;
+    }
+};
+
+const CalculateAverage = (arr = []) => {
+    let sum = 0;
+    for(let i = 0; i < arr.length; i++){
+        sum += arr[i];
+    }
+    let Average = sum/arr.length;
+    arr.length = 0;
+    return Average;
+};
+
+const WriteDataToCSV = async () => {
+    let AverageXTime = CalculateAverage(Xcalculationtimes);
+    let AverageOTime = CalculateAverage(Ocalculationtimes);
+
+    const response = await fetch(
+        "http://localhost:5000/save-result",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                Winner, 
+                AverageXTime, 
+                AverageOTime, 
+                Xalgorithm, 
+                Oalgorithm, 
+                XDepth, 
+                ODepth
+            })
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to save game result");
+    }
+};
+
+export { bestMove, bestMoveO, calculateWinner, getLowestEmptySquare, chooseMove, WriteDataToCSV, evaluateBoard, evaluateBoardEnhanced};
