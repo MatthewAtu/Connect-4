@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". X . O . . .",
+      ". O . X . . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,"O",null,null,null,null,"O",null,"X",null,null,null]
+  },
+  {
+    "id": 2,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . O .",
+      ". . O . X X ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,"O",null,"X","X",null]
+  },
+  {
+    "id": 3,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". X . . . . .",
+      "O X . O . . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,null,null,"O","X",null,"O",null,null,null]
+  },
+  {
+    "id": 4,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". O X . X O ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O","X",null,"X","O",null]
+  },
+  {
+    "id": 5,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". X . . X O O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,"X","O","O"]
+  },
+  {
+    "id": 6,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . O .",
+      ". . X O . X ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,"X","O",null,"X",null]
+  },
+  {
+    "id": 7,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . O .",
+      ". O . X . X ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,"O",null,"X",null,"X",null]
+  },
+  {
+    "id": 8,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". O . . . . .",
+      ". X X . . O ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X","X",null,null,"O",null]
+  },
+  {
+    "id": 9,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "O . . X X O ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,"X","X","O",null]
+  },
+  {
+    "id": 10,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X . . O . O X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,"O",null,"O","X"]
+  },
+  {
+    "id": 11,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . X",
+      ". . . . O X O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,null,"O","X","O"]
+  },
+  {
+    "id": 12,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . O . . .",
+      ". . . X . O X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X",null,"O","X"]
+  },
+  {
+    "id": 13,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X . O . . X O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,"O",null,null,"X","O"]
+  },
+  {
+    "id": 14,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . O",
+      ". . . X X . O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,"X","X",null,"O"]
+  },
+  {
+    "id": 15,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . O X O X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O","X","O","X"]
+  },
+  {
+    "id": 16,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . X",
+      ". X . O . . O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,"X",null,"O",null,null,"O"]
+  },
+  {
+    "id": 17,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . O . O . .",
+      ". . X . X . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,"O",null,null,null,null,"X",null,"X",null,null]
+  },
+  {
+    "id": 18,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . O . .",
+      ". . O . X . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,"O",null,"X",null,"X"]
+  },
+  {
+    "id": 19,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "O X X . . . O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O","X","X",null,null,null,"O"]
+  },
+  {
+    "id": 20,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X . X O O . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,"X","O","O",null,null]
+  },
+  {
+    "id": 21,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X . O O . . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,"O","O",null,null,"X"]
+  },
+  {
+    "id": 22,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "O X O . X . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O","X","O",null,"X",null,null]
+  },
+  {
+    "id": 23,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . X",
+      ". . O O . . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,"O","O",null,null,"X"]
+  },
+  {
+    "id": 24,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . X . . .",
+      "X O . O . . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,"X","O",null,"O",null,null,null]
+  },
+  {
+    "id": 25,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X . . . . . .",
+      "O O X . . . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,null,null,null,"O","O","X",null,null,null,null]
+  },
+  {
+    "id": 26,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . X X O O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X","X","O","O"]
+  },
+  {
+    "id": 27,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . X",
+      ". . O . O . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,"O",null,"O",null,"X"]
+  },
+  {
+    "id": 28,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . O . X .",
+      ". . . X . O ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,"X",null,null,null,null,"X",null,"O",null]
+  },
+  {
+    "id": 29,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". X X O . O ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X","X","O",null,"O",null]
+  },
+  {
+    "id": 30,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . O .",
+      ". . . . . O .",
+      ". . . X . X ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"O",null,null,null,null,"X",null,"X",null]
+  },
+  {
+    "id": 31,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "O . . . . . .",
+      "X . X . . . O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X",null,"X",null,null,null,"O"]
+  },
+  {
+    "id": 32,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X O . O X . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X","O",null,"O","X",null,null]
+  },
+  {
+    "id": 33,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . O . . . .",
+      ". . X O . . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X","O",null,null,"X"]
+  },
+  {
+    "id": 34,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". O . . . . .",
+      ". X . . . . .",
+      ". X . O . . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X",null,null,null,null,null,null,"X",null,"O",null,null,null]
+  },
+  {
+    "id": 35,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . O",
+      "O . X . . . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O","O",null,"X",null,null,null,"X"]
+  },
+  {
+    "id": 36,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X . . . O X O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,"O","X","O"]
+  },
+  {
+    "id": 37,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . X . . .",
+      ". . O X O . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,null,null,"O","X","O",null,null]
+  },
+  {
+    "id": 38,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". X . . O O X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,"O","O","X"]
+  },
+  {
+    "id": 39,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "O . . . X O X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,"X","O","X"]
+  },
+  {
+    "id": 40,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "O O . X . X ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O","O",null,"X",null,"X",null]
+  },
+  {
+    "id": 41,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". X O X . O ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X","O","X",null,"O",null]
+  },
+  {
+    "id": 42,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". O . . . . .",
+      ". X O . . X ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X","O",null,null,"X",null]
+  },
+  {
+    "id": 43,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . X . .",
+      ". X . . O . O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,"X",null,null,"O",null,"O"]
+  },
+  {
+    "id": 44,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". O X . O . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O","X",null,"O",null,"X"]
+  },
+  {
+    "id": 45,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". O . . . . .",
+      ". X . . . O X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X",null,null,null,"O","X"]
+  },
+  {
+    "id": 46,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . X .",
+      ". . . . . O .",
+      "O . . . . X ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,null,null,null,null,null,"O",null,"O",null,null,null,null,"X",null]
+  },
+  {
+    "id": 47,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      "X . O X . . O"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X",null,"O","X",null,null,"O"]
+  },
+  {
+    "id": 48,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . O . . . .",
+      ". . O X X . ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"O","X","X",null,null]
+  },
+  {
+    "id": 49,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . O .",
+      ". . . . . X .",
+      ". . . . X O ."
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"O",null,null,null,null,null,null,"X",null,null,null,null,null,"X","O",null]
+  },
+  {
+    "id": 50,
+    "picture": [
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". . . . . . .",
+      ". X O O . . X"
+    ],
+    "board": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"X","O","O",null,null,"X"]
+  }
+]
