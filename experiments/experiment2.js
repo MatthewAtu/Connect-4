@@ -5,50 +5,26 @@
 //   node --no-warnings experiments/experiment2.mjs
 
 import fs from 'fs';
-import { chooseMove, calculateWinner, getLowestEmptySquare } from '../src/logic.js';
+import { chooseMove, calculateWinner } from '../src/logic.js';
 
 // ---------- Settings ----------
 const MATCHUPS = [
     { shallow: 2, deep: 4 },
     { shallow: 4, deep: 6 },
 ];
-const NUM_OPENINGS = 50;    // each opening is played twice (once per side) → 100 games per matchup
-const OPENING_MOVES = 4;    // random moves at the start (2 for X, 2 for O)
-const OPENINGS_FILE = 'experiments/openings.json';
+const OPENINGS_FILE = 'experiments/openings.json';   // made by openings.mjs
 const GAMES_FILE = 'experiments/results_exp2_games.csv';   // one row per game
 const MOVES_FILE = 'experiments/results_exp2_moves.csv';   // one row per AI move
 
 
-// ---------- Step 1: Get the openings ----------
-// Made once and saved, so every run (and every experiment) uses the same openings.
-function makeRandomOpening() {
-    const board = Array(42).fill(null);
-    let player = 'X';
-    for (let i = 0; i < OPENING_MOVES; i++) {
-        let cell = -1;
-        while (cell === -1) {                                  // keep trying until the column isn't full
-            const column = Math.floor(Math.random() * 7);
-            cell = getLowestEmptySquare(board, column);
-        }
-        board[cell] = player;
-        player = player === 'X' ? 'O' : 'X';
-    }
-    return board;
+// ---------- Step 1: Load the openings ----------
+// Made by openings.mjs, so every experiment uses the same starting boards.
+if (!fs.existsSync(OPENINGS_FILE)) {
+    console.log(`No ${OPENINGS_FILE} found. Run this first:  node --no-warnings experiments/openings.mjs`);
+    process.exit(1);
 }
-
-let openings = [];
-if (fs.existsSync(OPENINGS_FILE)) {
-    openings = JSON.parse(fs.readFileSync(OPENINGS_FILE, 'utf8'));
-    console.log(`Using ${openings.length} saved openings from ${OPENINGS_FILE}`);
-} else {
-    while (openings.length < NUM_OPENINGS) {
-        const opening = makeRandomOpening();
-        const alreadyHave = openings.some(o => o.join() === opening.join());   // skip duplicates
-        if (!alreadyHave) openings.push(opening);
-    }
-    fs.writeFileSync(OPENINGS_FILE, JSON.stringify(openings));
-    console.log(`Made ${openings.length} new openings and saved them to ${OPENINGS_FILE}`);
-}
+const openings = JSON.parse(fs.readFileSync(OPENINGS_FILE, 'utf8')).map(o => o.board);   // only the board is needed
+console.log(`Using ${openings.length} openings from ${OPENINGS_FILE}`);
 
 
 // ---------- Step 2: Play one game ----------
@@ -56,7 +32,7 @@ if (fs.existsSync(OPENINGS_FILE)) {
 // Returns the winner ('X', 'O' or 'Tie'), the game length, each side's totals, and a list of every move.
 function playGame(opening, xDepth, oDepth) {
     const board = opening.slice();       // copy, so the saved opening isn't changed
-    let player = 'X';                    // after 4 opening moves, it's X's turn
+    let player = 'X';                    // after the 4 opening moves, it's X's turn
     const stats = {
         X: { time: 0, states: 0, moves: 0 },
         O: { time: 0, states: 0, moves: 0 },
